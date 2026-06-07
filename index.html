@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCEM6211 — LU4 Study Notes | Digital Marketing & Consumer Behaviour</title>
+<style>
+  :root {
+    --bg: #0e0e10;
+    --surface: #16161a;
+    --surface-2: #1e1e24;
+    --border: #2a2a35;
+    --accent: #7c6af5;
+    --accent-2: #4fc3f7;
+    --accent-3: #f4a261;
+    --gold: #e9c46a;
+    --green: #52b788;
+    --red: #ef476f;
+    --white: #f0eff4;
+    --muted: #8a8a9a;
+    --serif: Georgia, serif;
+    --sans: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--white); font-family: var(--sans); font-size: 15px; line-height: 1.75; }
+
+  /* HEADER */
+  .page-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 56px 60px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .page-header::before {
+    content: 'LU4';
+    position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    font-size: 140px; font-weight: 900; color: rgba(124,106,245,0.07);
+    letter-spacing: -4px; pointer-events: none;
+  }
+  .module-tag { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .page-header h1 { font-family: var(--serif); font-size: 36px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+  .page-header p { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .badge { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; border: 1px solid; }
+  .badge-purple { color: var(--accent); border-color: rgba(124,106,245,0.4); background: rgba(124,106,245,0.08); }
+  .badge-blue   { color: var(--accent-2); border-color: rgba(79,195,247,0.4); background: rgba(79,195,247,0.08); }
+  .badge-gold   { color: var(--gold); border-color: rgba(233,196,106,0.4); background: rgba(233,196,106,0.08); }
+  .badge-green  { color: var(--green); border-color: rgba(82,183,136,0.4); background: rgba(82,183,136,0.08); }
+  .badge-orange { color: var(--accent-3); border-color: rgba(244,162,97,0.4); background: rgba(244,162,97,0.08); }
+
+  /* LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 48px 60px; }
+
+  /* TLDR */
+  .tldr {
+    background: linear-gradient(135deg, rgba(124,106,245,0.12), rgba(79,195,247,0.06));
+    border: 1px solid rgba(124,106,245,0.3); border-left: 4px solid var(--accent);
+    padding: 28px 32px; margin-bottom: 48px;
+  }
+  .tldr-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
+  .tldr p { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--white); }
+
+  /* THEME BLOCKS */
+  .theme-block { background: var(--surface); border: 1px solid var(--border); margin-bottom: 28px; overflow: hidden; }
+  .theme-header { background: var(--surface-2); padding: 14px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .theme-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-purple { background: var(--accent); }
+  .dot-blue   { background: var(--accent-2); }
+  .dot-gold   { background: var(--gold); }
+  .dot-green  { background: var(--green); }
+  .dot-orange { background: var(--accent-3); }
+  .theme-title { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; color: var(--white); text-transform: uppercase; }
+  .theme-date  { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .theme-body  { padding: 24px; }
+
+  /* SUB-SECTIONS */
+  .sub-section { margin-bottom: 24px; }
+  .sub-section:last-child { margin-bottom: 0; }
+  .sub-label {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+  }
+  .sub-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+
+  /* LISTS */
+  ul.notes-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  ul.notes-list li { display: flex; gap: 12px; font-size: 14px; color: var(--white); line-height: 1.65; }
+  ul.notes-list li::before { content: '→'; color: var(--accent); font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  ul.notes-list li strong { color: var(--gold); }
+
+  ol.notes-list { list-style: none; counter-reset: ol-counter; display: flex; flex-direction: column; gap: 10px; }
+  ol.notes-list li { counter-increment: ol-counter; display: flex; gap: 14px; font-size: 14px; color: var(--white); line-height: 1.65; }
+  ol.notes-list li::before { content: counter(ol-counter) '.'; color: var(--accent); font-size: 13px; font-weight: 700; flex-shrink: 0; width: 18px; }
+
+  /* TABLE */
+  .notes-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .notes-table th { background: var(--surface-2); color: var(--accent); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .notes-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--white); vertical-align: top; }
+  .notes-table tr:last-child td { border-bottom: none; }
+  .notes-table tr:hover td { background: rgba(124,106,245,0.04); }
+
+  /* CALLOUT CARDS */
+  .callout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+  .callout-card { background: var(--surface-2); border: 1px solid var(--border); padding: 16px 18px; position: relative; overflow: hidden; }
+  .callout-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; }
+  .callout-card.purple::before { background: var(--accent); }
+  .callout-card.blue::before   { background: var(--accent-2); }
+  .callout-card.gold::before   { background: var(--gold); }
+  .callout-card.green::before  { background: var(--green); }
+  .callout-card.orange::before { background: var(--accent-3); }
+  .callout-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .callout-card.purple .callout-title { color: var(--accent); }
+  .callout-card.blue .callout-title   { color: var(--accent-2); }
+  .callout-card.gold .callout-title   { color: var(--gold); }
+  .callout-card.green .callout-title  { color: var(--green); }
+  .callout-card.orange .callout-title { color: var(--accent-3); }
+  .callout-body { font-size: 13px; color: var(--white); line-height: 1.6; }
+
+  /* EXAM BLOCK */
+  .exam-block { background: linear-gradient(135deg, rgba(233,196,106,0.06), rgba(233,196,106,0.02)); border: 1px solid rgba(233,196,106,0.25); padding: 24px; margin-top: 8px; }
+  .exam-q { display: flex; gap: 14px; margin-bottom: 14px; font-size: 14px; color: var(--white); line-height: 1.65; }
+  .exam-q:last-child { margin-bottom: 0; }
+  .exam-q-num { width: 24px; height: 24px; background: var(--gold); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* CONNECTION */
+  .connection-block { background: rgba(82,183,136,0.06); border: 1px solid rgba(82,183,136,0.2); border-left: 3px solid var(--green); padding: 16px 20px; font-size: 14px; line-height: 1.75; color: var(--white); margin-top: 8px; }
+
+  /* CAMPAIGN BLOCK */
+  .campaign-step { background: var(--surface-2); border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 10px; display: flex; gap: 16px; align-items: flex-start; }
+  .campaign-num { width: 28px; height: 28px; background: var(--accent-3); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .campaign-title { font-size: 13px; font-weight: 600; color: var(--accent-3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .campaign-body  { font-size: 13px; color: var(--white); line-height: 1.65; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); margin: 48px 0; }
+
+  strong { color: var(--gold); }
+  em { color: var(--accent-2); font-style: italic; }
+
+  @media (max-width: 768px) {
+    .page-header { padding: 32px 24px; }
+    .main { padding: 32px 24px; }
+    .callout-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="module-tag">Study Notes — Learning Unit 4</p>
+  <h1>Digital Marketing & Consumer Behaviour</h1>
+  <p>DCEM6211 &nbsp;·&nbsp; Lecturer: Ms Liezel Van Zyl &nbsp;·&nbsp; Rosebank College</p>
+  <p>Themes 1–4 &nbsp;·&nbsp; May 2026</p>
+  <div class="badge-row">
+    <span class="badge badge-purple">Theme 1: What is Digital Marketing</span>
+    <span class="badge badge-blue">Theme 2: Traditional vs Digital</span>
+    <span class="badge badge-gold">Theme 3: DM & Consumer Behaviour</span>
+    <span class="badge badge-green">Theme 4: Digital Marketing Mix</span>
+    <span class="badge badge-orange">2 Slides Decks · 4 Themes Covered</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- TLDR -->
+  <div class="tldr">
+    <p class="tldr-label">TL;DR — Master Summary</p>
+    <p>LU4 examines digital marketing and its relationship with consumer behaviour. <strong>Theme 1</strong> defines digital marketing and outlines six reasons it is essential for South African businesses. <strong>Theme 2</strong> contrasts traditional and digital marketing across five dimensions — channels, interaction, cost, reach, and measurement. <strong>Theme 3</strong> explores six ways digital marketing affects and shapes consumer behaviour, including awareness, eWOM, convenience, personalisation, engagement, and price comparison. <strong>Theme 4</strong> applies the digital marketing mix (the 4Ps in a digital environment) using Takealot as a case study, and demonstrates how to develop a digital marketing campaign — illustrated through Pick n Pay's "Smart Savings, Smart Shopping" campaign. South African retail examples anchor all four themes throughout.</p>
+  </div>
+
+  <!-- ══════════════════════════════ THEME 1 ══════════════════════════════ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <div class="theme-dot dot-purple"></div>
+      <span class="theme-title">Theme 1 — What is Digital Marketing &amp; Why It Matters</span>
+      <span class="theme-date">14 May 2026</span>
+    </div>
+    <div class="theme-body">
+
+      <div class="sub-section">
+        <p class="sub-label">Key Terms &amp; Definitions</p>
+        <ul class="notes-list">
+          <li><strong>Digital Marketing:</strong> The use of digital technologies and online platforms — websites, social media, email, mobile apps, and search engines — to promote products and engage consumers.</li>
+          <li><strong>eWOM (Electronic Word-of-Mouth):</strong> Consumer opinions, reviews, and recommendations shared on digital platforms that influence other consumers' decisions.</li>
+          <li><strong>Omnichannel Retailing:</strong> A seamless shopping experience across both online and physical channels.</li>
+          <li><strong>ROI (Return on Investment):</strong> A measure of the effectiveness of a marketing campaign relative to its cost. Digital marketing enables real-time ROI tracking.</li>
+          <li><strong>Data-Driven Decision-Making:</strong> Using collected consumer data and analytics to guide marketing strategy and campaign improvements.</li>
+        </ul>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Main Arguments — Six Reasons Digital Marketing is Important</p>
+        <ol class="notes-list">
+          <li><strong>Wider Market Reach:</strong> Digital marketing allows businesses to access consumers across geographic areas rapidly and efficiently — from local to global markets.</li>
+          <li><strong>Cost-Effective Marketing:</strong> More affordable than traditional TV or print methods, making it accessible to SMEs with limited budgets.</li>
+          <li><strong>Improved Customer Engagement:</strong> Platforms like Instagram, Facebook, and TikTok enable direct, real-time communication that builds brand loyalty and customer relationships.</li>
+          <li><strong>Personalisation and Targeting:</strong> Messages are tailored to individual consumer preferences and browsing/purchase history, improving marketing effectiveness.</li>
+          <li><strong>Supports Online Shopping Growth:</strong> Digital campaigns drive traffic to e-commerce platforms and mobile apps, supporting omnichannel retailing.</li>
+          <li><strong>Data Collection and Performance Measurement:</strong> Businesses track consumer behaviour and campaign performance in real time, improving ROI and informing future decisions.</li>
+        </ol>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">South African Examples</p>
+        <table class="notes-table">
+          <tr><th>Reason</th><th>SA Example</th><th>Key Outcome</th></tr>
+          <tr><td>Wider Reach</td><td>Takealot uses digital ads and social media</td><td>Millions of consumers reached nationwide</td></tr>
+          <tr><td>Cost-Effective</td><td>SMEs promote via social media</td><td>Lower cost than TV/print</td></tr>
+          <tr><td>Engagement</td><td>Brands use Instagram, Facebook, TikTok</td><td>Real-time interaction, loyalty</td></tr>
+          <tr><td>Personalisation</td><td>Retailers send targeted promotions</td><td>Increased repeat purchases</td></tr>
+          <tr><td>Online Shopping</td><td>Checkers Sixty60 digital campaigns</td><td>Fast grocery delivery growth</td></tr>
+          <tr><td>Data/Measurement</td><td>Companies monitor website traffic &amp; clicks</td><td>Better ROI, improved campaigns</td></tr>
+        </table>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Potential Exam Questions</p>
+        <div class="exam-block">
+          <div class="exam-q"><div class="exam-q-num">1</div>Define digital marketing and discuss why it has become increasingly important for South African businesses.</div>
+          <div class="exam-q"><div class="exam-q-num">2</div>Outline and explain six reasons why digital marketing is important. Provide a South African example for each.</div>
+          <div class="exam-q"><div class="exam-q-num">3</div>Explain how digital marketing supports data-driven decision-making and improves return on investment (ROI).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ THEME 2 ══════════════════════════════ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <div class="theme-dot dot-blue"></div>
+      <span class="theme-title">Theme 2 — Traditional vs Digital Marketing</span>
+      <span class="theme-date">22 May 2026</span>
+    </div>
+    <div class="theme-body">
+
+      <div class="sub-section">
+        <p class="sub-label">Key Terms &amp; Definitions</p>
+        <ul class="notes-list">
+          <li><strong>Traditional Marketing:</strong> Promotion using offline channels such as television, radio, printed pamphlets, and billboards. Reaches large audiences but offers limited interaction and measurement.</li>
+          <li><strong>Digital Marketing:</strong> Promotion using online platforms — social media, email, mobile apps, and websites. Enables interaction, personalisation, and real-time measurement.</li>
+          <li><strong>Measurability:</strong> The ability to track and quantify the effectiveness of a marketing campaign (e.g., clicks, engagement, sales conversions).</li>
+          <li><strong>Consumer Interaction:</strong> The degree to which a marketing channel allows two-way communication between brand and consumer.</li>
+        </ul>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Comparison Table — Traditional vs Digital Marketing</p>
+        <table class="notes-table">
+          <tr><th>Dimension</th><th>Traditional Marketing</th><th>Digital Marketing</th></tr>
+          <tr><td><strong>Channels</strong></td><td>TV, radio, print, billboards</td><td>Social media, email, websites, apps, search engines</td></tr>
+          <tr><td><strong>Audience Interaction</strong></td><td>One-way — limited consumer feedback</td><td>Two-way — consumers interact, share, comment, shop</td></tr>
+          <tr><td><strong>Cost</strong></td><td>High — TV and print are expensive</td><td>Lower — affordable even for SMEs</td></tr>
+          <tr><td><strong>Reach</strong></td><td>Broad but geographically limited</td><td>National and global, targeted by demographics</td></tr>
+          <tr><td><strong>Measurement</strong></td><td>Difficult to measure effectiveness</td><td>Real-time tracking of clicks, engagement, ROI</td></tr>
+        </table>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">SA Case Study — Shoprite</p>
+        <div class="callout-grid">
+          <div class="callout-card blue">
+            <div class="callout-title">Traditional Approach</div>
+            <div class="callout-body">Shoprite advertises weekly grocery specials on television, radio stations, and printed newspaper pamphlets. Reaches large audiences but with limited consumer interaction or feedback.</div>
+          </div>
+          <div class="callout-card purple">
+            <div class="callout-title">Digital Approach</div>
+            <div class="callout-body">Shoprite also promotes through Facebook and Instagram ads, mobile apps, SMS, and email marketing. Consumers can interact, share promotions, shop online, and receive personalised offers — creating measurable results.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Connections &amp; Implications</p>
+        <div class="connection-block">
+          Traditional and digital marketing are not mutually exclusive — many South African retailers use both in an <strong>integrated strategy</strong>. Shoprite's use of both channels demonstrates how traditional marketing builds mass awareness while digital marketing drives interaction, personalisation, and conversion. The key implication for businesses: digital marketing does not replace traditional marketing entirely; it enhances and extends it with greater precision and measurability. This connects directly to the <strong>omnichannel retailing</strong> concept from LU3.
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Potential Exam Questions</p>
+        <div class="exam-block">
+          <div class="exam-q"><div class="exam-q-num">1</div>Outline the differences between traditional and digital marketing across five dimensions. Use a South African retail example to illustrate your answer.</div>
+          <div class="exam-q"><div class="exam-q-num">2</div>Using Shoprite as an example, explain how a South African retailer can use both traditional and digital marketing strategies. What are the advantages of each?</div>
+          <div class="exam-q"><div class="exam-q-num">3</div>Why is measurability considered a key advantage of digital marketing over traditional marketing?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ THEME 3 ══════════════════════════════ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <div class="theme-dot dot-gold"></div>
+      <span class="theme-title">Theme 3 — Digital Marketing &amp; Consumer Behaviour</span>
+      <span class="theme-date">22 May 2026</span>
+    </div>
+    <div class="theme-body">
+
+      <div class="sub-section">
+        <p class="sub-label">Key Terms &amp; Definitions</p>
+        <ul class="notes-list">
+          <li><strong>eWOM (Electronic Word-of-Mouth):</strong> Online reviews, ratings, and social media comments from other consumers that strongly influence purchase decisions.</li>
+          <li><strong>Personalised Marketing:</strong> Tailoring marketing messages and promotions to individual consumers based on their data, preferences, and purchase history.</li>
+          <li><strong>Convenience-Oriented Behaviour:</strong> Consumer preference for shopping options that save time and effort, driven by digital platforms and mobile apps.</li>
+          <li><strong>Price Comparison Behaviour:</strong> Consumers using digital platforms to compare prices across multiple retailers before making a purchase decision.</li>
+          <li><strong>Consumer Engagement:</strong> The level of active interaction between a consumer and a brand through digital channels — comments, likes, shares, and messages.</li>
+          <li><strong>Consumer Awareness:</strong> The extent to which consumers are exposed to and recognise a brand or product through digital marketing channels.</li>
+        </ul>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Six Ways Digital Marketing Affects &amp; Shapes Consumer Behaviour</p>
+        <table class="notes-table">
+          <tr><th>#</th><th>Effect / Shape</th><th>Mechanism</th><th>Outcome on Consumer Behaviour</th><th>SA Example</th></tr>
+          <tr>
+            <td>1</td>
+            <td><strong>Increases Awareness</strong></td>
+            <td>Social media, online ads, influencer content</td>
+            <td>Consumers discover new products quickly; increased purchase intention</td>
+            <td>Takealot uses online ads and campaigns</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Influences Decisions via eWOM</strong></td>
+            <td>Online reviews, ratings, social media comments</td>
+            <td>Positive reviews → purchase; negative reviews → avoidance</td>
+            <td>SA consumers read Takealot reviews before buying electronics</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Encourages Convenience Behaviour</strong></td>
+            <td>Digital campaigns promoting app-based and online shopping</td>
+            <td>Consumers prefer time-saving options; increased mobile shopping</td>
+            <td>Checkers Sixty60 fast grocery delivery campaigns</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Enables Personalisation</strong></td>
+            <td>Consumer data used for customised promotions</td>
+            <td>Consumers feel valued; higher likelihood of repeat purchases</td>
+            <td>Retailers send personalised SMS/email based on purchase history</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Enhances Engagement</strong></td>
+            <td>Direct brand-consumer interaction via social platforms</td>
+            <td>Stronger brand relationships; increased loyalty and emotional connection</td>
+            <td>SA brands engage via Instagram, TikTok, Facebook</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Increases Price Comparison</strong></td>
+            <td>Multiple online platforms allow easy price checking</td>
+            <td>Consumers become more price-sensitive; more informed decisions</td>
+            <td>Consumers compare Takealot, Makro, and other retailers online</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Critical Note — Affects vs Shapes</p>
+        <div class="callout-grid">
+          <div class="callout-card gold">
+            <div class="callout-title">How DM Affects Consumer Behaviour</div>
+            <div class="callout-body">Focuses on the <em>immediate impact</em> — what consumers do differently when exposed to digital marketing (become aware, compare prices, read reviews, shop online).</div>
+          </div>
+          <div class="callout-card purple">
+            <div class="callout-title">How DM Shapes Consumer Behaviour</div>
+            <div class="callout-body">Focuses on the <em>broader, longer-term influence</em> — how digital marketing changes consumer attitudes, perceptions, buying patterns, and relationships with brands over time.</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">⚠️ The slides cover both "affects" and "shapes" separately — both use the same six points. In an exam, be clear about which you are answering. The six points apply to both questions; the difference lies in emphasis (immediate impact vs. long-term influence).</p>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Connections &amp; Implications</p>
+        <div class="connection-block">
+          Theme 3 connects directly to <strong>LU2 Post-Consumption Reaction Theories</strong>: eWOM links to Expectancy-Disconfirmation Theory (reviews shape pre-purchase expectations), and personalisation links to Equity Theory (consumers feel the exchange is fair when they receive relevant offers). It also connects to <strong>LU1 Consumer Value Framework</strong> — convenience-oriented behaviour reflects convenience value, while engagement builds emotional and social value. In South Africa, growing smartphone and internet adoption amplifies all six effects, making digital marketing a direct driver of consumer decision-making.
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Potential Exam Questions</p>
+        <div class="exam-block">
+          <div class="exam-q"><div class="exam-q-num">1</div>Identify and explain six ways in which digital marketing affects consumer behaviour in South Africa. Provide examples for each.</div>
+          <div class="exam-q"><div class="exam-q-num">2</div>Discuss how digital marketing shapes consumer behaviour. Use South African examples to support your answer.</div>
+          <div class="exam-q"><div class="exam-q-num">3</div>Explain the role of eWOM in influencing consumer purchase decisions. How does this relate to post-consumption reaction theories from LU2?</div>
+          <div class="exam-q"><div class="exam-q-num">4</div>How does personalised digital marketing influence consumer behaviour? Why is it more effective than mass marketing?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ THEME 4 ══════════════════════════════ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <div class="theme-dot dot-green"></div>
+      <span class="theme-title">Theme 4 — The Digital Marketing Mix</span>
+      <span class="theme-date">22 May 2026</span>
+    </div>
+    <div class="theme-body">
+
+      <div class="sub-section">
+        <p class="sub-label">Key Terms &amp; Definitions</p>
+        <ul class="notes-list">
+          <li><strong>Digital Marketing Mix:</strong> The adaptation of the traditional 4Ps (Product, Price, Place, Promotion) within a digital environment. Used to create value, engage consumers, and improve customer experiences online.</li>
+          <li><strong>Product (Digital):</strong> Goods or services presented online with descriptions, reviews, images, and videos to help consumers make informed decisions.</li>
+          <li><strong>Price (Digital):</strong> Competitive pricing strategies online, including discounts, flash sales, and real-time price comparison.</li>
+          <li><strong>Place (Digital):</strong> Distribution channels such as websites, mobile apps, and delivery networks that bring products directly to consumers.</li>
+          <li><strong>Promotion (Digital):</strong> Digital communication activities — social media marketing, email marketing, search engine ads, and influencer marketing.</li>
+          <li><strong>Digital Marketing Campaign:</strong> A coordinated set of digital marketing activities designed to achieve specific business objectives over a defined period.</li>
+        </ul>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">The 4Ps Applied Digitally — Takealot Case Study</p>
+        <table class="notes-table">
+          <tr><th>P</th><th>Definition</th><th>Takealot Application</th><th>Why It Works</th></tr>
+          <tr>
+            <td><strong>Product</strong></td>
+            <td>Goods/services offered to satisfy consumer needs</td>
+            <td>Wide range (electronics, clothing, groceries); product descriptions, reviews, images, videos</td>
+            <td>Helps consumers make informed decisions; improves online shopping experience</td>
+          </tr>
+          <tr>
+            <td><strong>Price</strong></td>
+            <td>Amount consumers pay for products</td>
+            <td>Competitive pricing, online discounts, flash sales, special deals; easy price comparison</td>
+            <td>Attracts price-sensitive consumers; increases sales volume</td>
+          </tr>
+          <tr>
+            <td><strong>Place</strong></td>
+            <td>Channels through which products reach consumers</td>
+            <td>Website, mobile app, nationwide delivery network</td>
+            <td>Increases convenience and accessibility; removes geographic barriers</td>
+          </tr>
+          <tr>
+            <td><strong>Promotion</strong></td>
+            <td>Communication to inform and persuade consumers</td>
+            <td>Social media marketing, email marketing, search engine advertising, influencer marketing</td>
+            <td>Increases brand awareness, consumer engagement, and website traffic</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Digital Marketing Campaign Development — Pick n Pay Case Study</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Campaign: <strong style="color:var(--accent-3);">"Smart Savings, Smart Shopping"</strong></p>
+
+        <div class="campaign-step">
+          <div class="campaign-num">1</div>
+          <div>
+            <div class="campaign-title">Campaign Background</div>
+            <div class="campaign-body">South African consumers are price-sensitive due to economic pressures. Pick n Pay aims to increase customer engagement, mobile app usage, online grocery purchases, and loyalty programme participation.</div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">2</div>
+          <div>
+            <div class="campaign-title">Campaign Objectives</div>
+            <div class="campaign-body">Increase online grocery sales by 20% · Increase mobile app downloads · Improve social media engagement · Strengthen customer loyalty through personalised promotions.</div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">3</div>
+          <div>
+            <div class="campaign-title">Target Audience</div>
+            <div class="campaign-body"><strong>Demographic:</strong> Adults aged 18–45, middle- and lower-income consumers. <strong>Psychographic:</strong> Convenience-oriented shoppers who are price-conscious and digitally active.</div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">4</div>
+          <div>
+            <div class="campaign-title">Marketing Tools Used</div>
+            <div class="campaign-body">Social media platforms: Facebook, Instagram, TikTok · Email marketing · Mobile app integration.</div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">5</div>
+          <div>
+            <div class="campaign-title">Campaign Strategy — Three Channels</div>
+            <div class="campaign-body">
+              <strong>A. Social Media:</strong> Weekly discount specials, recipe videos, shopping tips, interactive polls, competitions (share post → win vouchers) → increases eWOM and brand visibility.<br><br>
+              <strong>B. Email Marketing:</strong> Personalised discounts, birthday rewards, weekly promotions using loyalty data → increases repeat purchases and retention.<br><br>
+              <strong>C. Mobile App:</strong> Digital coupons, online shopping → increases convenience and promotes omnichannel shopping.
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">6</div>
+          <div>
+            <div class="campaign-title">Promotional Message</div>
+            <div class="campaign-body">"Save More Every Day with Pick n Pay Smart Shopping!"</div>
+          </div>
+        </div>
+
+        <div class="campaign-step">
+          <div class="campaign-num">7</div>
+          <div>
+            <div class="campaign-title">Measurement of Success</div>
+            <div class="campaign-body">Website traffic · App downloads · Social media engagement (likes, shares, comments) · Email open rates · Online sales growth.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Connections &amp; Implications</p>
+        <div class="connection-block">
+          The digital marketing mix connects directly to <strong>LU1's original 4Ps marketing mix</strong> — the digital version is the same framework adapted for the online environment. The Pick n Pay campaign integrates all four digital Ps: the app and website are <em>Place</em>, the personalised discounts are <em>Price</em> and <em>Promotion</em>, and the product listings are <em>Product</em>. The use of loyalty data for personalised email marketing reflects the <strong>consumer value framework</strong> from LU1 — delivering personalised, relevant value builds satisfaction and loyalty. The campaign's use of social media competitions to generate eWOM also connects to <strong>LU2's eWOM concept</strong> and its role in influencing consumer decisions.
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <p class="sub-label">Potential Exam Questions</p>
+        <div class="exam-block">
+          <div class="exam-q"><div class="exam-q-num">1</div>Define the digital marketing mix and apply each of the 4Ps to a South African online retailer of your choice.</div>
+          <div class="exam-q"><div class="exam-q-num">2</div>Using the Pick n Pay "Smart Savings, Smart Shopping" campaign as a reference, outline the key steps involved in developing a digital marketing campaign.</div>
+          <div class="exam-q"><div class="exam-q-num">3</div>How does the "Place" element of the digital marketing mix differ from its traditional equivalent? Use a South African example.</div>
+          <div class="exam-q"><div class="exam-q-num">4</div>You are a marketing manager for a South African retailer. Develop a brief digital marketing campaign including: campaign objective, target audience, marketing tools, campaign strategy, and measurement approach.</div>
+          <div class="exam-q"><div class="exam-q-num">5</div>Discuss the role of personalised email marketing and social media in a digital marketing campaign. How do these tools support consumer engagement and loyalty?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CROSS-MODULE ══════════════════════════════ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <div class="theme-dot dot-orange"></div>
+      <span class="theme-title">Cross-Module Connections — LU4 Links to LU1, LU2 &amp; LU3</span>
+    </div>
+    <div class="theme-body">
+      <div class="connection-block" style="margin-top:0;">
+        <strong>LU4 → LU1 (Marketing Mix &amp; Consumer Value):</strong> The digital marketing mix is a direct evolution of the 4Ps from LU1. Digital marketing delivers all five types of consumer value: functional (product quality online), convenience (app-based shopping), emotional (brand engagement), social (sharing/community), and monetary (competitive pricing).<br><br>
+        <strong>LU4 → LU2 (Post-Consumption Reactions):</strong> eWOM is directly connected to the Expectancy-Disconfirmation Theory — positive reviews set high expectations, and when met, produce satisfaction and loyalty. Personalised marketing connects to Equity Theory — consumers feel the exchange is fair when promotions are relevant to them.<br><br>
+        <strong>LU4 → LU3 (Online Retailing &amp; Experiential Marketing):</strong> The digital marketing mix's "Place" element reflects the B2C, app-based, and omnichannel models covered in LU3. Digital marketing campaigns are the promotional engine that drives traffic to those online retail models. Experiential marketing from LU3 is amplified by digital engagement tools (TikTok, Instagram Live, interactive campaigns).<br><br>
+        <strong>The Full Module Arc:</strong> LU1 explains why consumers buy → LU2 explains what they feel after buying → LU3 explains where they buy (retail channels) → LU4 explains how businesses use digital tools to reach, engage, and convert consumers across all stages.
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
